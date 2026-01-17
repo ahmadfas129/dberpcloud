@@ -1,0 +1,19 @@
+{
+    "HomePage": {
+        "title": "DBERP Cloud Plateforme de Données Financières",
+        "description": "Données du marché financier en temps réel, actions, crypto et forex.",
+        "getStarted": "Commencer",
+        "signIn": "Se connecter",
+        "dashboard": "Tableau de bord"
+    },
+    "Navbar": {
+        "home": "Accueil",
+        "market": "Marché",
+        "company": "Entreprise",
+        "news": "Actualités",
+        "pricing": "Tarification",
+        "signOut": "Se déconnecter",
+        "login": "Connexion",
+        "signup": "S'inscrire"
+    }
+}

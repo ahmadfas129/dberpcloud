@@ -1,0 +1,49 @@
+{
+    "HomePage": {
+        "title": "DBERP Cloud Financial Platform",
+        "description": "Real-time financial market data, stocks, crypto, and forex.",
+        "getStarted": "Get Started",
+        "signIn": "Sign In",
+        "dashboard": "Dashboard"
+    },
+    "Navbar": {
+        "home": "Home",
+        "products": "Products",
+        "industries": "Industries",
+        "services": "Transform and Support",
+        "learning": "Learning",
+        "community": "Community",
+        "partners": "Partners",
+        "pricing": "Pricing",
+        "about": "About",
+        "explore": "Explore SAP",
+        "signOut": "Sign out",
+        "login": "Login",
+        "signup": "Sign up",
+        "ProductItems": {
+            "erp": "ERP",
+            "crm": "CRM",
+            "scm": "Supply Chain",
+            "hcm": "Human Capital",
+            "finance": "Financial Management"
+        },
+        "IndustryItems": {
+            "automotive": "Automotive",
+            "banking": "Banking",
+            "retail": "Retail"
+        }
+    },
+    "Dashboard": {
+        "title": "My Dashboard",
+        "overview": "Overview",
+        "portfolio": "Portfolio",
+        "watchlist": "Watchlist",
+        "settings": "Settings",
+        "backToHome": "Back to Home",
+        "stats": {
+            "portfolioValue": "Portfolio Value",
+            "totalGainLoss": "Total Gain/Loss",
+            "watchlistItems": "Watchlist Items"
+        }
+    }
+}

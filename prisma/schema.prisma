@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String     @id @default(uuid())
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         String     @default("USER")
+  verified     Boolean    @default(false)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  sessions     Session[]
+  apiUsage     ApiUsage[]
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model AdminLog {
+  id        String   @id @default(uuid())
+  userId    String
+  action    String
+  details   String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model BlogPost {
+  id        String   @id @default(uuid())
+  slug      String   @unique
+  title     String
+  content   String
+  excerpt   String?
+  author    String
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([slug])
+  @@index([published])
+}
+
+model PageContent {
+  id        String   @id @default(uuid())
+  key       String
+  content   String
+  locale    String   @default("en")
+  updatedAt DateTime @updatedAt
+
+  @@unique([key, locale])
+  @@index([key])
+}
+
+model PricingPlan {
+  id       String  @id @default(uuid())
+  name     String
+  price    Float
+  features String
+  active   Boolean @default(true)
+  order    Int     @default(0)
+
+  @@index([active])
+}
+
+model ApiUsage {
+  id        String   @id @default(uuid())
+  userId    String
+  endpoint  String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model Translation {
+  id     String @id @default(uuid())
+  key    String
+  locale String
+  value  String
+
+  @@unique([key, locale])
+  @@index([locale])
+}
+
+model Language {
+  id     String  @id @default(uuid())
+  code   String  @unique
+  name   String
+  active Boolean @default(true)
+
+  @@index([active])
+}
